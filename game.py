@@ -79,7 +79,7 @@ def update():
                 planets.remove(planet)
                 bullets.remove(bullet)
         
-         if planet.colliderect(ship):
+        if planet.colliderect(ship):
             lives-=1
             planets.remove(planet)
             if lives==0:
@@ -87,7 +87,7 @@ def update():
     
     
     if len(planets)<8:
-        planet=Actor("enemy")
+        planet=Actor("planet")
         planet.x = random.randint(0, WIDTH - 80)
         planet.y = random.randint(-100, 0)
         planets.append(planet)
@@ -100,10 +100,20 @@ def restart_game():
     bullets=[]
     planets=[]
     for i in range(8):
-      planet = Actor("enemy")
+      planet = Actor("planet")
       planet.x = random.randint(0, WIDTH - 80)
       planet.y = random.randint(-100, 0)
       planets.append(planet)
+
+def game_over_screen():
+    screen.clear()
+    screen.fill("dark blue")
+    screen.draw.text("GAME OVER!",(WIDTH//2-225,HEIGHT//2),fontsize=60,color="light grey")
+    screen.draw.text(f"final score: {score}",(WIDTH//2-225,HEIGHT//2+50),fontsize=40,color="light gray")
+    screen.draw.text("press SPACE to play again",(WIDTH//2-225,HEIGHT//2+100),fontsize=60,color="white")
+
+    if keyboard.SPACE:
+        restart_game() 
 
 
 
